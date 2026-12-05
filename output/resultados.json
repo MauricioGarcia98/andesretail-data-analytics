@@ -1,0 +1,139 @@
+{
+  "T01": {
+    "finanzas": 14147685525.83998,
+    "bruta": 14435969133.229927,
+    "neta": 14147685521.13997,
+    "brecha_bruta_pct": 2.037673277819274,
+    "max_dif_dia_neta": 0.07
+  },
+  "T02": {
+    "tienda": "T017",
+    "dias_sin_ventas": [
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22"
+    ],
+    "tiendas_salta": [
+      "T017",
+      "T020",
+      "T023",
+      "T025",
+      "T034"
+    ]
+  },
+  "T03": {
+    "n_control": 1633,
+    "n_trat": 1592,
+    "compras_control": 3.1451316595223515,
+    "compras_trat": 3.5810301507537687,
+    "uplift_pct": 13.859467215360288,
+    "z": 3.9795360902597077,
+    "p_value": 6.904987762612613e-05,
+    "venta_incremental": -15479649.249247251,
+    "costo_descuento": 34075148.33400014
+  },
+  "T04": {
+    "retencion_mes1_prom": 75.87545454545453,
+    "retencion_mes3_prom": 78.28444444444445
+  },
+  "T05": [
+    {
+      "segmento_rfm": "Campeones",
+      "clientes": 1773,
+      "monto": 3403654543.3,
+      "pct_clientes": 22.8,
+      "pct_monto": 47.2
+    },
+    {
+      "segmento_rfm": "Leales",
+      "clientes": 1729,
+      "monto": 1864521521.8,
+      "pct_clientes": 22.3,
+      "pct_monto": 25.9
+    },
+    {
+      "segmento_rfm": "En riesgo",
+      "clientes": 1157,
+      "monto": 1136289194.9,
+      "pct_clientes": 14.9,
+      "pct_monto": 15.8
+    },
+    {
+      "segmento_rfm": "Perdidos",
+      "clientes": 1949,
+      "monto": 458502477.6,
+      "pct_clientes": 25.1,
+      "pct_monto": 6.4
+    },
+    {
+      "segmento_rfm": "Nuevos / prometedores",
+      "clientes": 693,
+      "monto": 206388059.7,
+      "pct_clientes": 8.9,
+      "pct_monto": 2.9
+    },
+    {
+      "segmento_rfm": "Necesitan atención",
+      "clientes": 466,
+      "monto": 140789320.9,
+      "pct_clientes": 6.0,
+      "pct_monto": 2.0
+    }
+  ],
+  "T06": [
+    {
+      "a": "Dulce",
+      "b": "Leche",
+      "ab": 15439,
+      "lift": 2.9
+    },
+    {
+      "a": "Fernet",
+      "b": "Gaseosa",
+      "ab": 14376,
+      "lift": 2.66
+    },
+    {
+      "a": "Asado",
+      "b": "Papa",
+      "ab": 15823,
+      "lift": 2.63
+    },
+    {
+      "a": "Azúcar",
+      "b": "Yerba",
+      "ab": 16275,
+      "lift": 2.56
+    },
+    {
+      "a": "Fideos",
+      "b": "Tomate",
+      "ab": 17337,
+      "lift": 2.12
+    },
+    {
+      "a": "Arroz",
+      "b": "Dulce",
+      "ab": 2551,
+      "lift": 1.01
+    },
+    {
+      "a": "Cerveza",
+      "b": "Fideos",
+      "ab": 2430,
+      "lift": 1.01
+    },
+    {
+      "a": "Fernet",
+      "b": "Vino",
+      "ab": 2995,
+      "lift": 1.01
+    }
+  ],
+  "T07": {
+    "var_unid_bebidas": -21.542165718404473,
+    "var_unid_resto": -0.3664585191793024,
+    "var_precio_relativa": 18.629530055376442,
+    "elasticidad": -1.1366742551358082
+  }
+}

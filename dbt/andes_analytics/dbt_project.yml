@@ -1,0 +1,11 @@
+# Proyecto dbt del equipo de Analytics: modelo dimensional (estrella) + marts por pregunta de negocio.
+name: andes_analytics
+version: "1.0.0"
+config-version: 2
+profile: andes_analytics
+vars:
+  data_path: "{{ env_var('ANDES_DATA', '../../data') }}"
+models:
+  andes_analytics:
+    staging: {+materialized: view, +schema: staging}
+    marts: {+materialized: table, +schema: analytics}

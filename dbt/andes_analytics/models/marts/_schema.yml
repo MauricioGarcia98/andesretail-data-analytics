@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: fct_ventas
+    description: Hecho de ventas. Grano línea de ticket. Ver docs/metricas.md para las definiciones.
+    columns:
+      - name: sku
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_producto'), field: sku}}
+      - name: store_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_tienda'), field: store_id}}
+  - name: fct_tickets
+    columns:
+      - name: ticket_id
+        tests: [unique, not_null]
+  - name: dim_producto
+    columns:
+      - name: sku
+        tests: [unique, not_null]
+  - name: dim_cliente
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: dim_fecha
+    columns:
+      - name: fecha
+        tests: [unique, not_null]

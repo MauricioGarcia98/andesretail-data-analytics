@@ -1,0 +1,25 @@
+# Metric View de Unity Catalog: capa semántica. Se crea con:
+#   CREATE VIEW andes_analytics.analytics.mv_ventas WITH METRICS LANGUAGE YAML AS $$ <este contenido> $$
+version: 1.1
+source: andes_analytics.analytics.fct_ventas
+joins:
+  - name: tienda
+    source: andes_analytics.analytics.dim_tienda
+    on: source.store_id = tienda.store_id
+  - name: producto
+    source: andes_analytics.analytics.dim_producto
+    on: source.sku = producto.sku
+dimensions:
+  - {name: Fecha, expr: fecha}
+  - {name: Mes, expr: "date_trunc('MONTH', fecha)"}
+  - {name: Provincia, expr: tienda.provincia}
+  - {name: Tienda, expr: tienda.nombre}
+  - {name: Categoria, expr: producto.categoria}
+measures:
+  - {name: Venta neta, expr: SUM(venta_neta)}
+  - {name: Venta bruta, expr: SUM(venta_bruta)}
+  - {name: Devoluciones, expr: SUM(devoluciones)}
+  - {name: Margen, expr: SUM(margen)}
+  - {name: Margen pct, expr: SUM(margen) / NULLIF(SUM(venta_neta), 0)}
+  - {name: Tickets, expr: COUNT(DISTINCT ticket_id)}
+  - {name: Ticket promedio, expr: SUM(venta_neta) / NULLIF(COUNT(DISTINCT ticket_id), 0)}

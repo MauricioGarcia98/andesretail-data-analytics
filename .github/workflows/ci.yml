@@ -1,0 +1,14 @@
+# CI: genera un dataset chico, construye y testea el modelo dbt y corre los análisis.
+name: ci
+on: [pull_request, push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: cd generator && python gen_analytics.py --out ../data --customers 1500 --tickets-per-day 120
+      - run: cd dbt/andes_analytics && DBT_PROFILES_DIR=. dbt build --target local
+      - run: python analyses/tickets.py

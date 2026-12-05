@@ -1,0 +1,15 @@
+andes_analytics:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('ANDES_DUCKDB', '../../data/andes_analytics.duckdb') }}"
+      threads: 4
+    databricks:
+      type: databricks
+      catalog: andes_analytics
+      schema: analytics
+      host: "{{ env_var('DATABRICKS_HOST', '') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH', '') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN', '') }}"
+      threads: 4

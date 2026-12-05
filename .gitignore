@@ -1,0 +1,5 @@
+data/
+dbt/andes_analytics/target/
+dbt/andes_analytics/logs/
+.env*
+__pycache__/
